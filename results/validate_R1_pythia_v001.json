@@ -1,0 +1,44 @@
+[
+  {
+    "tag": "pythia14b",
+    "norm": "LayerNorm",
+    "pred": "WIDE",
+    "n_layers": 24,
+    "outlier_dims": [
+      1317,
+      1211,
+      1514,
+      608
+    ],
+    "origin": 21,
+    "dim_source": "locked",
+    "testretest": {
+      "widths": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "width_median": 4.0,
+      "width_lo": 4.0,
+      "width_hi": 4.0,
+      "mean_pairwise_spearman": 0.9984824957651045,
+      "n_resamples": 8
+    },
+    "domain_widths": {
+      "prose": 4,
+      "code": 4,
+      "technical": 4
+    },
+    "bf16_vs_fp32": {
+      "max_abs_dR1": 7.5076991756467315,
+      "mean_abs_dR1": 0.32683526113796313,
+      "width_bf16": 4,
+      "width_fp32": 4
+    }
+  }
+]

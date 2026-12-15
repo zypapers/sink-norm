@@ -1,0 +1,83 @@
+[
+  {
+    "tag": "gpt2medium",
+    "norm": "LN",
+    "width": 5,
+    "norm_anchor": 0.8222342332285024,
+    "base_ppl": 38.36098384857178,
+    "supp_ppl": 38.37098801136017,
+    "fragility": 0.00026079004719696677
+  },
+  {
+    "tag": "pythia14b",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.8282328077360462,
+    "base_ppl": 25.80168503522873,
+    "supp_ppl": 259.5248656272888,
+    "fragility": 9.058446387239536
+  },
+  {
+    "tag": "Llama321B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.8336657732047819,
+    "base_ppl": 20.46202713251114,
+    "supp_ppl": 12366.842529296875,
+    "fragility": 603.3801256449215
+  },
+  {
+    "tag": "Llama318B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.8960421284366846,
+    "base_ppl": 13.44910553097725,
+    "supp_ppl": 1776175.7373046875,
+    "fragility": 132065.45848778804
+  },
+  {
+    "tag": "Qwen38B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.9676685151723551,
+    "base_ppl": 29.0150043964386,
+    "supp_ppl": 312.54176473617554,
+    "fragility": 9.771729015300028
+  },
+  {
+    "tag": "gptneo13B",
+    "norm": "LN",
+    "width": 3,
+    "norm_anchor": 0.8442151371600685,
+    "base_ppl": 27.664742290973663,
+    "supp_ppl": 15387.510650634766,
+    "fragility": 555.2137716227828
+  },
+  {
+    "tag": "gemma2_2B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.15824813082772257,
+    "base_ppl": 1149.237048149109,
+    "supp_ppl": 1156.977328300476,
+    "fragility": 0.006735146733942498
+  },
+  {
+    "tag": "falcon7B",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.7585520590576134,
+    "base_ppl": 11.634912848472595,
+    "supp_ppl": 49.91499435901642,
+    "fragility": 3.290104705474364
+  },
+  {
+    "tag": "phi2",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.6694528493332815,
+    "base_ppl": 21.921372771263123,
+    "supp_ppl": 22.234383702278137,
+    "fragility": 0.014278801527673614
+  }
+]

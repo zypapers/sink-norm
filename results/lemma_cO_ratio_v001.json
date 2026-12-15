@@ -1,0 +1,44 @@
+{
+ "description": "||c_O||/|M| at census block inputs (Lemma proof bound), fp32, 4 prompts x {j,j+1}",
+ "operational": "c_O = non-sink tokens' coords on the fixed outlier dims O; |M| = sink token L2 on O",
+ "models": {
+  "gpt2medium": {
+   "j": 4,
+   "dims": [
+    268,
+    238,
+    580,
+    265
+   ],
+   "layers": {
+    "4": {
+     "median": 0.032929595559835434,
+     "max": 0.043902672827243805
+    },
+    "5": {
+     "median": 0.03429834544658661,
+     "max": 0.047074344009160995
+    }
+   }
+  },
+  "Llama321B": {
+   "j": 2,
+   "dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "layers": {
+    "2": {
+     "median": 0.0002275495498906821,
+     "max": 0.0007578783552162349
+    },
+    "3": {
+     "median": 0.00032147607998922467,
+     "max": 0.0009638969786465168
+    }
+   }
+  }
+ }
+}

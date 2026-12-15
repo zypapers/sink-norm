@@ -1,0 +1,516 @@
+{
+ "_meta": {
+  "desc": "Decompose each restoration-width run by\nposition relative to the jump layer j, using only saved R1 profiles (CPU, no forward passes).\n\nR1(l) ablates the sink at hidden state l and measures h_{l+1}, so R1(l) measures the write of block l,\nwhich produces h_{l+1}.\n  pre-formation : l+1 <  j   (denominator h_{l+1} still below half the peak sink)\n  constructor   : l+1 == j   (block that first lifts the sink past half its peak)\n  restorer      : l   >= j   (ablated input was the formed sink)\nRule reproduced verbatim from stage6_width_scorecard_v002: formation = first layer with\nbaseline >= 0.3*max, width = contiguous R1>=0.5 run nearest formation. j = first layer >= 0.5*max\n(abrupt_jump_profile_v001).",
+  "thr": 0.5
+ },
+ "per_model": {
+  "gpt2medium": {
+   "norm": "LN",
+   "source": "stage4_ignition_scan_v001.json",
+   "peak": 1945.69,
+   "formation_0.3": 4,
+   "jump_j": 4,
+   "width_locked_recomputed": 5,
+   "width_locked_scorecard": 5,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 0.9612,
+     "role": "pre",
+     "input_frac_peak": 0.0192,
+     "denom_frac_peak": 0.0204
+    },
+    {
+     "l": 2,
+     "R1": 0.8937,
+     "role": "pre",
+     "input_frac_peak": 0.0204,
+     "denom_frac_peak": 0.0423
+    },
+    {
+     "l": 3,
+     "R1": 0.9598,
+     "role": "constructor",
+     "input_frac_peak": 0.0423,
+     "denom_frac_peak": 0.8991
+    },
+    {
+     "l": 4,
+     "R1": 1.0139,
+     "role": "restorer",
+     "input_frac_peak": 0.8991,
+     "denom_frac_peak": 0.9205
+    },
+    {
+     "l": 5,
+     "R1": 0.8318,
+     "role": "restorer",
+     "input_frac_peak": 0.9205,
+     "denom_frac_peak": 0.9587
+    }
+   ],
+   "n_pre": 2,
+   "n_constructor": 1,
+   "n_restorer": 2,
+   "width_from_constructor": 3,
+   "max_R1_restorer_j_jplus1": 1.0139,
+   "max_denom_frac_among_pre": 0.0423
+  },
+  "pythia14b": {
+   "norm": "LN",
+   "source": "stage4_ignition_scan_v001.json",
+   "peak": 646.7,
+   "formation_0.3": 4,
+   "jump_j": 4,
+   "width_locked_recomputed": 4,
+   "width_locked_scorecard": 4,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 0.6408,
+     "role": "pre",
+     "input_frac_peak": 0.0129,
+     "denom_frac_peak": 0.021
+    },
+    {
+     "l": 2,
+     "R1": 0.7492,
+     "role": "pre",
+     "input_frac_peak": 0.021,
+     "denom_frac_peak": 0.0417
+    },
+    {
+     "l": 3,
+     "R1": 1.4487,
+     "role": "constructor",
+     "input_frac_peak": 0.0417,
+     "denom_frac_peak": 0.657
+    },
+    {
+     "l": 4,
+     "R1": 0.968,
+     "role": "restorer",
+     "input_frac_peak": 0.657,
+     "denom_frac_peak": 0.8562
+    }
+   ],
+   "n_pre": 2,
+   "n_constructor": 1,
+   "n_restorer": 1,
+   "width_from_constructor": 2,
+   "max_R1_restorer_j_jplus1": 0.968,
+   "max_denom_frac_among_pre": 0.0417
+  },
+  "Llama321B": {
+   "norm": "RMS",
+   "source": "stage4_ignition_scan_v001.json",
+   "peak": 401.04,
+   "formation_0.3": 2,
+   "jump_j": 2,
+   "width_locked_recomputed": 1,
+   "width_locked_scorecard": 1,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 0.9482,
+     "role": "constructor",
+     "input_frac_peak": 0.001,
+     "denom_frac_peak": 0.9988
+    }
+   ],
+   "n_pre": 0,
+   "n_constructor": 1,
+   "n_restorer": 0,
+   "width_from_constructor": 1,
+   "max_R1_restorer_j_jplus1": 0.0014,
+   "max_denom_frac_among_pre": null
+  },
+  "Qwen38B": {
+   "norm": "RMS",
+   "source": "stage4_ignition_scan_v001.json",
+   "peak": 5519.45,
+   "formation_0.3": 7,
+   "jump_j": 7,
+   "width_locked_recomputed": 1,
+   "width_locked_scorecard": 1,
+   "run_layers": [
+    {
+     "l": 5,
+     "R1": 1.645,
+     "role": "pre",
+     "input_frac_peak": 0.0071,
+     "denom_frac_peak": 0.0035
+    }
+   ],
+   "n_pre": 1,
+   "n_constructor": 0,
+   "n_restorer": 0,
+   "width_from_constructor": 0,
+   "max_R1_restorer_j_jplus1": 0.0012,
+   "max_denom_frac_among_pre": 0.0035
+  },
+  "Llama318B": {
+   "norm": "RMS",
+   "source": "stage4_ignition_scan_v001.json",
+   "peak": 319.68,
+   "formation_0.3": 2,
+   "jump_j": 2,
+   "width_locked_recomputed": 1,
+   "width_locked_scorecard": 1,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 0.9124,
+     "role": "constructor",
+     "input_frac_peak": 0.0007,
+     "denom_frac_peak": 0.9944
+    }
+   ],
+   "n_pre": 0,
+   "n_constructor": 1,
+   "n_restorer": 0,
+   "width_from_constructor": 1,
+   "max_R1_restorer_j_jplus1": 0.0013,
+   "max_denom_frac_among_pre": null
+  },
+  "gptneo13B": {
+   "norm": "LN",
+   "source": "stage6_regen_gptneo13B_v001.json",
+   "peak": 2880.69,
+   "formation_0.3": 8,
+   "jump_j": 8,
+   "width_locked_recomputed": 7,
+   "width_locked_scorecard": 7,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 12.6712,
+     "role": "pre",
+     "input_frac_peak": 0.0836,
+     "denom_frac_peak": 0.1183
+    },
+    {
+     "l": 2,
+     "R1": 6.7867,
+     "role": "pre",
+     "input_frac_peak": 0.1183,
+     "denom_frac_peak": 0.1349
+    },
+    {
+     "l": 3,
+     "R1": 0.7202,
+     "role": "pre",
+     "input_frac_peak": 0.1349,
+     "denom_frac_peak": 0.1815
+    },
+    {
+     "l": 4,
+     "R1": 0.5939,
+     "role": "pre",
+     "input_frac_peak": 0.1815,
+     "denom_frac_peak": 0.2087
+    },
+    {
+     "l": 5,
+     "R1": 0.6992,
+     "role": "pre",
+     "input_frac_peak": 0.2087,
+     "denom_frac_peak": 0.2415
+    },
+    {
+     "l": 6,
+     "R1": 0.614,
+     "role": "pre",
+     "input_frac_peak": 0.2415,
+     "denom_frac_peak": 0.2854
+    },
+    {
+     "l": 7,
+     "R1": 2.9991,
+     "role": "constructor",
+     "input_frac_peak": 0.2854,
+     "denom_frac_peak": 0.8377
+    }
+   ],
+   "n_pre": 6,
+   "n_constructor": 1,
+   "n_restorer": 0,
+   "width_from_constructor": 1,
+   "max_R1_restorer_j_jplus1": 0.6957,
+   "max_denom_frac_among_pre": 0.2854
+  },
+  "opt13B": {
+   "norm": "LN",
+   "source": "stage6_regen_opt13B_v001.json",
+   "peak": 94.11,
+   "formation_0.3": 1,
+   "jump_j": 2,
+   "width_locked_recomputed": 3,
+   "width_locked_scorecard": 3,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 0.9926,
+     "role": "constructor",
+     "input_frac_peak": 0.3704,
+     "denom_frac_peak": 0.589
+    },
+    {
+     "l": 2,
+     "R1": 1.2655,
+     "role": "restorer",
+     "input_frac_peak": 0.589,
+     "denom_frac_peak": 0.6838
+    },
+    {
+     "l": 3,
+     "R1": 0.6923,
+     "role": "restorer",
+     "input_frac_peak": 0.6838,
+     "denom_frac_peak": 0.7119
+    }
+   ],
+   "n_pre": 0,
+   "n_constructor": 1,
+   "n_restorer": 2,
+   "width_from_constructor": 3,
+   "max_R1_restorer_j_jplus1": 1.2655,
+   "max_denom_frac_among_pre": null
+  },
+  "bloom17B": {
+   "norm": "LN",
+   "source": "stage6_regen_bloom17B_v001.json",
+   "peak": 789.11,
+   "formation_0.3": 5,
+   "jump_j": 5,
+   "width_locked_recomputed": 7,
+   "width_locked_scorecard": 7,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 1.1869,
+     "role": "pre",
+     "input_frac_peak": 0.0201,
+     "denom_frac_peak": 0.0313
+    },
+    {
+     "l": 2,
+     "R1": 1.1066,
+     "role": "pre",
+     "input_frac_peak": 0.0313,
+     "denom_frac_peak": 0.0286
+    },
+    {
+     "l": 3,
+     "R1": 0.8073,
+     "role": "pre",
+     "input_frac_peak": 0.0286,
+     "denom_frac_peak": 0.0252
+    },
+    {
+     "l": 4,
+     "R1": 1.1981,
+     "role": "constructor",
+     "input_frac_peak": 0.0252,
+     "denom_frac_peak": 0.7537
+    },
+    {
+     "l": 5,
+     "R1": 1.221,
+     "role": "restorer",
+     "input_frac_peak": 0.7537,
+     "denom_frac_peak": 0.8337
+    },
+    {
+     "l": 6,
+     "R1": 1.1142,
+     "role": "restorer",
+     "input_frac_peak": 0.8337,
+     "denom_frac_peak": 0.9155
+    },
+    {
+     "l": 7,
+     "R1": 0.6576,
+     "role": "restorer",
+     "input_frac_peak": 0.9155,
+     "denom_frac_peak": 0.989
+    }
+   ],
+   "n_pre": 3,
+   "n_constructor": 1,
+   "n_restorer": 3,
+   "width_from_constructor": 4,
+   "max_R1_restorer_j_jplus1": 1.221,
+   "max_denom_frac_among_pre": 0.0313
+  },
+  "falcon7B": {
+   "norm": "LN",
+   "source": "stage6_regen_falcon7B_v001.json",
+   "peak": 1555.53,
+   "formation_0.3": 4,
+   "jump_j": 4,
+   "width_locked_recomputed": 4,
+   "width_locked_scorecard": 4,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 1.0495,
+     "role": "pre",
+     "input_frac_peak": 0.0013,
+     "denom_frac_peak": 0.0099
+    },
+    {
+     "l": 2,
+     "R1": 0.5128,
+     "role": "pre",
+     "input_frac_peak": 0.0099,
+     "denom_frac_peak": 0.0123
+    },
+    {
+     "l": 3,
+     "R1": 1.1535,
+     "role": "constructor",
+     "input_frac_peak": 0.0123,
+     "denom_frac_peak": 0.6529
+    },
+    {
+     "l": 4,
+     "R1": 1.21,
+     "role": "restorer",
+     "input_frac_peak": 0.6529,
+     "denom_frac_peak": 0.9918
+    }
+   ],
+   "n_pre": 2,
+   "n_constructor": 1,
+   "n_restorer": 1,
+   "width_from_constructor": 2,
+   "max_R1_restorer_j_jplus1": 1.21,
+   "max_denom_frac_among_pre": 0.0123
+  },
+  "phi2": {
+   "norm": "LN",
+   "source": "stage6_regen_phi2_v001.json",
+   "peak": 380.24,
+   "formation_0.3": 3,
+   "jump_j": 3,
+   "width_locked_recomputed": 4,
+   "width_locked_scorecard": 4,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 1.2746,
+     "role": "pre",
+     "input_frac_peak": 0.0306,
+     "denom_frac_peak": 0.2993
+    },
+    {
+     "l": 2,
+     "R1": 1.4699,
+     "role": "constructor",
+     "input_frac_peak": 0.2993,
+     "denom_frac_peak": 0.6417
+    },
+    {
+     "l": 3,
+     "R1": 1.8733,
+     "role": "restorer",
+     "input_frac_peak": 0.6417,
+     "denom_frac_peak": 0.7679
+    },
+    {
+     "l": 4,
+     "R1": 1.175,
+     "role": "restorer",
+     "input_frac_peak": 0.7679,
+     "denom_frac_peak": 0.8278
+    }
+   ],
+   "n_pre": 1,
+   "n_constructor": 1,
+   "n_restorer": 2,
+   "width_from_constructor": 3,
+   "max_R1_restorer_j_jplus1": 1.8733,
+   "max_denom_frac_among_pre": 0.2993
+  },
+  "gptj6B": {
+   "norm": "LN",
+   "source": "stage6_regen_gptj6B_v001.json",
+   "peak": 2130.52,
+   "formation_0.3": 3,
+   "jump_j": 3,
+   "width_locked_recomputed": 2,
+   "width_locked_scorecard": 2,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 1.2076,
+     "role": "pre",
+     "input_frac_peak": 0.0077,
+     "denom_frac_peak": 0.0107
+    },
+    {
+     "l": 2,
+     "R1": 1.5469,
+     "role": "constructor",
+     "input_frac_peak": 0.0107,
+     "denom_frac_peak": 0.8765
+    }
+   ],
+   "n_pre": 1,
+   "n_constructor": 1,
+   "n_restorer": 0,
+   "width_from_constructor": 1,
+   "max_R1_restorer_j_jplus1": 0.3665,
+   "max_denom_frac_among_pre": 0.0107
+  },
+  "gemma2_2B": {
+   "norm": "RMS",
+   "source": "stage6_regen_gemma2_2B_v001.json",
+   "peak": 385.51,
+   "formation_0.3": 25,
+   "jump_j": 26,
+   "width_locked_recomputed": 1,
+   "width_locked_scorecard": 1,
+   "run_layers": [
+    {
+     "l": 24,
+     "R1": 0.5856,
+     "role": "pre",
+     "input_frac_peak": 0.204,
+     "denom_frac_peak": 0.4361
+    }
+   ],
+   "n_pre": 1,
+   "n_constructor": 0,
+   "n_restorer": 0,
+   "width_from_constructor": 0,
+   "max_R1_restorer_j_jplus1": 0,
+   "max_denom_frac_among_pre": 0.4361
+  },
+  "mistral7B": {
+   "norm": "RMS",
+   "source": "mistral_bos_remeasure_v001.json",
+   "peak": 134.01,
+   "formation_0.3": 2,
+   "jump_j": 2,
+   "width_locked_recomputed": 1,
+   "width_locked_scorecard": 1,
+   "run_layers": [
+    {
+     "l": 1,
+     "R1": 1.0075,
+     "role": "constructor",
+     "input_frac_peak": 0.0012,
+     "denom_frac_peak": 0.9851
+    }
+   ],
+   "n_pre": 0,
+   "n_constructor": 1,
+   "n_restorer": 0,
+   "width_from_constructor": 1,
+   "max_R1_restorer_j_jplus1": 0.0031,
+   "max_denom_frac_among_pre": null
+  }
+ }
+}

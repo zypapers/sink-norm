@@ -1,0 +1,126 @@
+{
+  "_meta": {
+    "desc": "Theory re-audit of the depth profiles. Net direction of the two clustering observables, raw vs outlier-projected (proj_k4), prose domain. Theory (Geshkovski): tokens collapse to consensus => K decreases to 1, E_beta increases.",
+    "source": "results/stage2_depth_profiles_*_v001.json"
+  },
+  "per_model": {
+    "gpt2medium": {
+      "K_raw": [
+        88.965,
+        12.805,
+        -76.16
+      ],
+      "K_proj_k4": [
+        88.96,
+        21.1,
+        -67.86
+      ],
+      "Ebeta_raw": [
+        0.645,
+        3.644,
+        2.999
+      ],
+      "Ebeta_proj_k4": [
+        0.65,
+        3.26,
+        2.61
+      ]
+    },
+    "pythia14b": {
+      "K_raw": [
+        85.54,
+        104.43,
+        18.89
+      ],
+      "K_proj_k4": [
+        85.54,
+        111.405,
+        25.865
+      ],
+      "Ebeta_raw": [
+        0.273,
+        1.085,
+        0.812
+      ],
+      "Ebeta_proj_k4": [
+        0.273,
+        0.838,
+        0.564
+      ]
+    },
+    "Llama321B": {
+      "K_raw": [
+        83.835,
+        102.405,
+        18.57
+      ],
+      "K_proj_k4": [
+        83.835,
+        102.455,
+        18.62
+      ],
+      "Ebeta_raw": [
+        0.286,
+        1.015,
+        0.729
+      ],
+      "Ebeta_proj_k4": [
+        0.286,
+        1.016,
+        0.731
+      ]
+    },
+    "Llama318B": {
+      "K_raw": [
+        83.84,
+        114.375,
+        30.535
+      ],
+      "K_proj_k4": [
+        83.84,
+        114.38,
+        30.54
+      ],
+      "Ebeta_raw": [
+        0.272,
+        0.548,
+        0.276
+      ],
+      "Ebeta_proj_k4": [
+        0.272,
+        0.549,
+        0.276
+      ]
+    },
+    "Qwen38B": {
+      "K_raw": [
+        82.41,
+        68.505,
+        -13.905
+      ],
+      "K_proj_k4": [
+        82.41,
+        117.14,
+        34.73
+      ],
+      "Ebeta_raw": [
+        0.259,
+        2.043,
+        1.784
+      ],
+      "Ebeta_proj_k4": [
+        0.257,
+        0.728,
+        0.471
+      ]
+    }
+  },
+  "findings": {
+    "monotone_collapse_to_consensus": "Superseded reading (see the paper, Section 4): the theory proves that interaction energy rises along its idealized flow, not that a fixed-cutoff cluster count falls. Observed: K non-monotone on all 5; under projection K rises on net on 4/5 (only GPT-2 falls). No model reaches K=1.",
+    "interaction_energy_direction": "E_beta net-INCREASES on 5/5 (raw and projected) -> consistent with the theory's Lyapunov direction; NOT evidence against the theory. But increase is non-monotone.",
+    "instrument_disagreement": "On 4/5 models (pythia14b,Llama321B,Llama318B,Qwen38B) K rises on net while E_beta rises. Rising energy is compatible with multiple clusters, so the two do not give opposing verdicts on the theory.",
+    "metastability": "At the 30-degree cutoff, projected cluster count rises on net alongside interaction energy in four of five models. These profiles do not test metastability or asymptotic consensus.",
+    "trap1_early_compress": "GPT-2 raw K dips 89->36 at L1 (an early dip); under proj_k4 it becomes 89->90.7 (dip vanishes) -> the early dip is largely an outlier-coordinate effect. Late clustering (GPT-2 K->12.8 raw, ->21.1 proj) survives.",
+    "honest_s3_reframe": "Cluster count is non-monotone, while interaction energy rises on net but is non-monotone. The observables do not give opposing theoretical verdicts. Direct quantitative application of the idealized theory remains unresolved."
+  }
+}

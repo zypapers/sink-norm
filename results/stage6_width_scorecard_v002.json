@@ -1,0 +1,290 @@
+{
+  "_meta": {
+    "desc": "Authoritative sink construction widths recomputed from R1 profiles (these supersede the width fields in stage6_regen_*_v001.json). Rule = nearest_form @ thr=0.5, WIDE if width>=3.",
+    "sources": [
+      "results/stage4_ignition_scan_v001.json (5 anchors)",
+      "results/stage6_regen_*_v001.json (9 extended, including OLMo-2)"
+    ],
+    "locked_rule": "width = len(contiguous R1>=0.5 run nearest to formation layer); formation = first layer with baseline sink-RMS >= 0.3*max"
+  },
+  "per_model": {
+    "gpt2medium": {
+      "norm": "LN",
+      "pe": "learned",
+      "n_layers": 24,
+      "formation": 4,
+      "width_locked": 5,
+      "total_regen": 6,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 5,
+        "first_run": 5,
+        "longest_run": 5,
+        "total_regen": 6
+      }
+    },
+    "pythia14b": {
+      "norm": "LN",
+      "pe": "RoPE",
+      "n_layers": 24,
+      "formation": 4,
+      "width_locked": 4,
+      "total_regen": 4,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 4,
+        "first_run": 4,
+        "longest_run": 4,
+        "total_regen": 4
+      }
+    },
+    "gptneo13B": {
+      "norm": "LN",
+      "pe": "learned",
+      "n_layers": 24,
+      "formation": 8,
+      "width_locked": 7,
+      "total_regen": 11,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 7,
+        "first_run": 7,
+        "longest_run": 7,
+        "total_regen": 11
+      }
+    },
+    "opt13B": {
+      "norm": "LN",
+      "pe": "learned",
+      "n_layers": 24,
+      "formation": 1,
+      "width_locked": 3,
+      "total_regen": 5,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 3,
+        "first_run": 3,
+        "longest_run": 3,
+        "total_regen": 5
+      }
+    },
+    "bloom17B": {
+      "norm": "LN",
+      "pe": "ALiBi",
+      "n_layers": 24,
+      "formation": 5,
+      "width_locked": 7,
+      "total_regen": 8,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 7,
+        "first_run": 7,
+        "longest_run": 7,
+        "total_regen": 8
+      }
+    },
+    "falcon7B": {
+      "norm": "LN",
+      "pe": "RoPE",
+      "n_layers": 32,
+      "formation": 4,
+      "width_locked": 4,
+      "total_regen": 4,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 4,
+        "first_run": 4,
+        "longest_run": 4,
+        "total_regen": 4
+      }
+    },
+    "phi2": {
+      "norm": "LN",
+      "pe": "RoPE",
+      "n_layers": 32,
+      "formation": 3,
+      "width_locked": 4,
+      "total_regen": 6,
+      "cls": "WIDE",
+      "predicted": "WIDE",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 4,
+        "first_run": 4,
+        "longest_run": 4,
+        "total_regen": 6
+      }
+    },
+    "gptj6B": {
+      "norm": "LN",
+      "pe": "RoPE",
+      "n_layers": 28,
+      "formation": 3,
+      "width_locked": 2,
+      "total_regen": 2,
+      "cls": "NARROW",
+      "predicted": "WIDE",
+      "hit_ge3": false,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 2,
+        "first_run": 2,
+        "longest_run": 2,
+        "total_regen": 2
+      }
+    },
+    "Llama321B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "n_layers": 16,
+      "formation": 2,
+      "width_locked": 1,
+      "total_regen": 1,
+      "cls": "NARROW",
+      "predicted": "NARROW",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 1,
+        "first_run": 1,
+        "longest_run": 1,
+        "total_regen": 1
+      }
+    },
+    "Llama318B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "n_layers": 32,
+      "formation": 2,
+      "width_locked": 1,
+      "total_regen": 1,
+      "cls": "NARROW",
+      "predicted": "NARROW",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 1,
+        "first_run": 1,
+        "longest_run": 1,
+        "total_regen": 1
+      }
+    },
+    "Qwen38B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "n_layers": 36,
+      "formation": 7,
+      "width_locked": 1,
+      "total_regen": 2,
+      "cls": "NARROW",
+      "predicted": "NARROW",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 1,
+        "first_run": 1,
+        "longest_run": 1,
+        "total_regen": 2
+      }
+    },
+    "mistral7B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "n_layers": 32,
+      "formation": 2,
+      "width_locked": 1,
+      "total_regen": 5,
+      "cls": "NARROW",
+      "predicted": "NARROW",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 1,
+        "first_run": 1,
+        "longest_run": 1,
+        "total_regen": 5
+      }
+    },
+    "gemma2_2B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "n_layers": 26,
+      "formation": 25,
+      "width_locked": 1,
+      "total_regen": 14,
+      "cls": "NARROW",
+      "predicted": "NARROW",
+      "hit_ge3": true,
+      "hit_ge2": true,
+      "widths_all_rules": {
+        "nearest_form": 1,
+        "first_run": 11,
+        "longest_run": 11,
+        "total_regen": 14
+      }
+    },
+    "olmo2_7B": {
+      "norm": "RMS",
+      "pe": "RoPE",
+      "sink_exists": false,
+      "cls": "N/A",
+      "note": "no measurable sink (peak sink-RMS < 5x layer-0)"
+    }
+  },
+  "sensitivity": {
+    "hit_rate_grid": {
+      "nearest_form": {
+        "0.4": "12/13",
+        "0.45": "12/13",
+        "0.5": "12/13",
+        "0.55": "11/13",
+        "0.6": "10/13",
+        "0.7": "8/13"
+      },
+      "first_run": {
+        "0.4": "12/13",
+        "0.45": "11/13",
+        "0.5": "11/13",
+        "0.55": "10/13",
+        "0.6": "10/13",
+        "0.7": "9/13"
+      },
+      "longest_run": {
+        "0.4": "11/13",
+        "0.45": "11/13",
+        "0.5": "11/13",
+        "0.55": "10/13",
+        "0.6": "10/13",
+        "0.7": "9/13"
+      },
+      "total_regen": {
+        "0.4": "10/13",
+        "0.45": "10/13",
+        "0.5": "10/13",
+        "0.55": "10/13",
+        "0.6": "10/13",
+        "0.7": "9/13"
+      }
+    },
+    "note": "The nearest_form rule: 12/13 stable across thr in [0.40,0.50], 11/13 @0.55, 10/13 @0.60. RMS all=1 ONLY under formation-anchored measures; under first/longest-run Gemma-2=11 (WIDE) and under total_regen RMS=[1,1,2,5,14] overlaps LN (no separation). GPT-J=2 robustly (miss @>=3, hit @>=2 -> 13/13 at >=2 cutoff). LN side robust: all LN widths >=2 under every rule/threshold. Supported claim = FORMATION-ZONE contiguous width, NOT total regeneration."
+  }
+}

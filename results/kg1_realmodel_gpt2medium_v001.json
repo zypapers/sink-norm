@@ -1,0 +1,75 @@
+{
+  "model": "gpt2-medium",
+  "n_prompts": 480,
+  "leg1_injection": {
+    "K_consensus_dec": 1.0,
+    "K_disperse_inc": 1.0,
+    "E_consensus_inc": 1.0,
+    "E_disperse_dec": 1.0,
+    "PR_consensus_dec": 1.0,
+    "PR_disperse_inc": 1.0,
+    "NNC_consensus_inc": 1.0,
+    "NNC_disperse_dec": 1.0,
+    "sink_dose_dec": 1.0
+  },
+  "leg2_bf16_vs_fp32": {
+    "K": {
+      "bf16_vs_fp32_max_abs_diff": 0.15000000000000213,
+      "profile_range": 44.574999999999996,
+      "noise_over_effect": 0.0033651149747616856,
+      "passed": true
+    },
+    "E": {
+      "bf16_vs_fp32_max_abs_diff": 0.005232797176739634,
+      "profile_range": 3.4885307134866443,
+      "noise_over_effect": 0.0015000003171850153,
+      "passed": true
+    },
+    "PR_stream": {
+      "bf16_vs_fp32_max_abs_diff": 0.0053672964540192325,
+      "profile_range": 5.4293347552689335,
+      "noise_over_effect": 0.000988573498587558,
+      "passed": true
+    },
+    "PR_dir": {
+      "bf16_vs_fp32_max_abs_diff": 0.034347432168516434,
+      "profile_range": 25.98831146192693,
+      "noise_over_effect": 0.0013216492429235227,
+      "passed": true
+    },
+    "NNC": {
+      "bf16_vs_fp32_max_abs_diff": 0.00020504948899002784,
+      "profile_range": 0.29055668296639037,
+      "noise_over_effect": 0.0007057125201754405,
+      "passed": true
+    }
+  },
+  "leg3_test_retest": {
+    "K": {
+      "across_layer_spearman": 0.9976923076923077,
+      "mean_abs_dK": 0.4105231534238061,
+      "passed": true
+    },
+    "E": {
+      "across_layer_spearman": 0.9992307692307693,
+      "max_rel_dev": 0.008995064419722067,
+      "passed": true
+    },
+    "PR_stream": {
+      "across_layer_spearman": 0.9992307692307693,
+      "max_rel_dev": 0.011829226737417582,
+      "passed": true
+    },
+    "PR_dir": {
+      "across_layer_spearman": 0.9969230769230769,
+      "max_rel_dev": 0.024236502177843015,
+      "passed": true
+    },
+    "NNC": {
+      "across_layer_spearman": 1.0,
+      "max_rel_dev": 0.014215456147393765,
+      "passed": true
+    }
+  },
+  "overall_pass": true
+}

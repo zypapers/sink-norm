@@ -1,0 +1,44 @@
+[
+  {
+    "tag": "gptj6B",
+    "norm": "LayerNorm",
+    "pred": "WIDE",
+    "n_layers": 28,
+    "outlier_dims": [
+      3019,
+      939,
+      1497,
+      3563
+    ],
+    "origin": 3,
+    "dim_source": "recomputed",
+    "testretest": {
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "width_median": 2.0,
+      "width_lo": 2.0,
+      "width_hi": 2.0,
+      "mean_pairwise_spearman": 0.9998473748473747,
+      "n_resamples": 8
+    },
+    "domain_widths": {
+      "prose": 2,
+      "code": 2,
+      "technical": 2
+    },
+    "bf16_vs_fp32": {
+      "max_abs_dR1": 3.228916136390769,
+      "mean_abs_dR1": 0.12038886838243751,
+      "width_bf16": 2,
+      "width_fp32": 2
+    }
+  }
+]

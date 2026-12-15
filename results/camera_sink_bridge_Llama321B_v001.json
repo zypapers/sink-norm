@@ -1,0 +1,382 @@
+{
+ "_meta": {
+  "desc": "sink bridge, census BOS policy",
+  "model": "meta-llama/Llama-3.2-1B",
+  "norm": "RMS",
+  "bos": false,
+  "bos_token_id": 128000,
+  "script": "src/analysis/camera_sink_bridge.py",
+  "runtime_s": 5.2
+ },
+ "tag": "Llama321B",
+ "n_prompts": 24,
+ "mass_tok0_frac": 1.0,
+ "attn_tok0_frac": 1.0,
+ "mass_eq_attn_frac": 1.0,
+ "mass_ratio_med": 1019.6787914738194,
+ "attn_ratio_med": 107.38748263504779,
+ "first_token_is_bos_frac": 0.0,
+ "n_distinct_first_tokens": 18,
+ "rows": [
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1160.1702096063448,
+   "attn_tok": 0,
+   "attn_ratio": 117.78426109358549,
+   "attn_recv_tok0": 117.7840576171875,
+   "attn_recv_masstok": 117.7840576171875
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1165.6170181021494,
+   "attn_tok": 0,
+   "attn_ratio": 118.81046013547638,
+   "attn_recv_tok0": 118.80914306640625,
+   "attn_recv_masstok": 118.80914306640625
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 968.648646414648,
+   "attn_tok": 0,
+   "attn_ratio": 114.17183156080556,
+   "attn_recv_tok0": 114.17210388183594,
+   "attn_recv_masstok": 114.17210388183594
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1074.1960757353509,
+   "attn_tok": 0,
+   "attn_ratio": 106.92117189656399,
+   "attn_recv_tok0": 106.921630859375,
+   "attn_recv_masstok": 106.921630859375
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1222.193545022779,
+   "attn_tok": 0,
+   "attn_ratio": 114.31291022662485,
+   "attn_recv_tok0": 114.31181335449219,
+   "attn_recv_masstok": 114.31181335449219
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 892.9279981712834,
+   "attn_tok": 0,
+   "attn_ratio": 105.77622402057432,
+   "attn_recv_tok0": 105.77554321289062,
+   "attn_recv_masstok": 105.77554321289062
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 924.0975590522847,
+   "attn_tok": 0,
+   "attn_ratio": 97.96578782223472,
+   "attn_recv_tok0": 97.96588134765625,
+   "attn_recv_masstok": 97.96588134765625
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 908.1628938236225,
+   "attn_tok": 0,
+   "attn_ratio": 110.73101143083178,
+   "attn_recv_tok0": 110.72911071777344,
+   "attn_recv_masstok": 110.72911071777344
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 953.0735909611528,
+   "attn_tok": 0,
+   "attn_ratio": 107.47219304783677,
+   "attn_recv_tok0": 107.4732437133789,
+   "attn_recv_masstok": 107.4732437133789
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1249.0549415411201,
+   "attn_tok": 0,
+   "attn_ratio": 112.01909915652912,
+   "attn_recv_tok0": 112.01890563964844,
+   "attn_recv_masstok": 112.01890563964844
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1005.8761039158912,
+   "attn_tok": 0,
+   "attn_ratio": 105.23213148873856,
+   "attn_recv_tok0": 105.23191833496094,
+   "attn_recv_masstok": 105.23191833496094
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 823.9627887354932,
+   "attn_tok": 0,
+   "attn_ratio": 100.37914611396667,
+   "attn_recv_tok0": 100.37924194335938,
+   "attn_recv_masstok": 100.37924194335938
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1056.3368392587133,
+   "attn_tok": 0,
+   "attn_ratio": 109.22350915724294,
+   "attn_recv_tok0": 109.22172546386719,
+   "attn_recv_masstok": 109.22172546386719
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1052.4444419497613,
+   "attn_tok": 0,
+   "attn_ratio": 92.2600541595196,
+   "attn_recv_tok0": 92.26068115234375,
+   "attn_recv_masstok": 92.26068115234375
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1065.7959155832268,
+   "attn_tok": 0,
+   "attn_ratio": 104.71286411953831,
+   "attn_recv_tok0": 104.71253967285156,
+   "attn_recv_masstok": 104.71253967285156
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 992.6986877368483,
+   "attn_tok": 0,
+   "attn_ratio": 90.37499602039489,
+   "attn_recv_tok0": 90.37438201904297,
+   "attn_recv_masstok": 90.37438201904297
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 943.7787996165218,
+   "attn_tok": 0,
+   "attn_ratio": 97.04642152535389,
+   "attn_recv_tok0": 97.04672241210938,
+   "attn_recv_masstok": 97.04672241210938
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1114.352938379663,
+   "attn_tok": 0,
+   "attn_ratio": 107.5033460570235,
+   "attn_recv_tok0": 107.50080871582031,
+   "attn_recv_masstok": 107.50080871582031
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1052.4444419497613,
+   "attn_tok": 0,
+   "attn_ratio": 104.83744707215611,
+   "attn_recv_tok0": 104.83768463134766,
+   "attn_recv_masstok": 104.83768463134766
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1190.9565184251644,
+   "attn_tok": 0,
+   "attn_ratio": 110.05842221860975,
+   "attn_recv_tok0": 110.05886840820312,
+   "attn_recv_masstok": 110.05886840820312
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 948.1481459006858,
+   "attn_tok": 0,
+   "attn_ratio": 107.30277222225881,
+   "attn_recv_tok0": 107.30237579345703,
+   "attn_recv_masstok": 107.30237579345703
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 1033.4814790317475,
+   "attn_tok": 0,
+   "attn_ratio": 127.02209250117856,
+   "attn_recv_tok0": 127.02182006835938,
+   "attn_recv_masstok": 127.02182006835938
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 847.596636832061,
+   "attn_tok": 0,
+   "attn_ratio": 98.0932348102233,
+   "attn_recv_tok0": 98.09297180175781,
+   "attn_recv_masstok": 98.09297180175781
+  },
+  {
+   "n": 256,
+   "mass_tok": 0,
+   "mass_dims": [
+    400,
+    698,
+    2029,
+    1159
+   ],
+   "mass_ratio": 809.890907206072,
+   "attn_tok": 0,
+   "attn_ratio": 109.30160579467874,
+   "attn_recv_tok0": 109.30120849609375,
+   "attn_recv_masstok": 109.30120849609375
+  }
+ ]
+}

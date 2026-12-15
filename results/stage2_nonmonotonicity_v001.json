@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "desc": "Formal non-monotonicity test for cluster count K (raw prose). Interior extremum vs endpoints using stored bootstrap 95% CIs.",
+    "source": "results/stage2_depth_profiles_*_v001.json"
+  },
+  "test": "K profile is non-monotone if an interior layer's 95% CI lies strictly above both endpoints (peak) or strictly below both (valley).",
+  "per_model": {
+    "gpt2medium": {
+      "interior_peak_above_both_endpoints": true,
+      "interior_valley_below_both": false
+    },
+    "pythia14b": {
+      "interior_peak_above_both_endpoints": true,
+      "interior_valley_below_both": true
+    },
+    "Llama321B": {
+      "interior_peak_above_both_endpoints": true,
+      "interior_valley_below_both": false
+    },
+    "Llama318B": {
+      "interior_peak_above_both_endpoints": true,
+      "interior_valley_below_both": false
+    },
+    "Qwen38B": {
+      "interior_peak_above_both_endpoints": true,
+      "interior_valley_below_both": true
+    }
+  },
+  "conclusion": "All 5/5 models reject a monotone cluster-count profile (interior maximum exceeds both endpoints beyond the 95% bootstrap CI); Pythia and Qwen3 additionally show a significant interior minimum."
+}

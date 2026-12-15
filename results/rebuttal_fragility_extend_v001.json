@@ -1,0 +1,279 @@
+{
+ "_meta": {
+  "desc": "Extend the anchoring/fragility measurement (run_stage6_mechanism.run_one, unchanged)\nto the models the n=9 sweep skipped (OPT, BLOOM, GPT-J, Mistral) and to Gemma-2 with BOS, then recompute\nboth correlations of the paper on the enlarged set. Mistral and Gemma-2 use BOS and their with-BOS outlier\ndims. Any failure is recorded with its exception.\nDoes NOT touch results/stage6_mechanism_v001.json (its main() overwrites it; only run_one is imported).\nWrites results/rebuttal_fragility_extend_v001.json.",
+  "prompts": "16 prose, 256 tokens, dose 0 at formation, bf16"
+ },
+ "new_rows": [
+  {
+   "tag": "opt13B",
+   "norm": "LN",
+   "width": 2,
+   "norm_anchor": 0.7921028258317049,
+   "base_ppl": 27.60022270679474,
+   "supp_ppl": 27.725275099277496,
+   "fragility": 0.00453084722580777,
+   "bos": false
+  },
+  {
+   "tag": "bloom17B",
+   "norm": "LN",
+   "width": 1,
+   "norm_anchor": 0.9489879413255693,
+   "base_ppl": 29.61338645219803,
+   "supp_ppl": 29.69907110929489,
+   "fragility": 0.002893443383625682,
+   "bos": false
+  },
+  {
+   "tag": "gptj6B",
+   "norm": "LN",
+   "width": 2,
+   "norm_anchor": 0.8932664190164681,
+   "base_ppl": 18.835753321647644,
+   "supp_ppl": 86.9739511013031,
+   "fragility": 3.617492574684829,
+   "bos": false
+  },
+  {
+   "tag": "mistral7B",
+   "norm": "RMS",
+   "width": 1,
+   "norm_anchor": 0.9144583902013554,
+   "base_ppl": 12.334181547164917,
+   "supp_ppl": 40747.58966064453,
+   "fragility": 3302.631416874239,
+   "bos": true
+  },
+  {
+   "tag": "gemma2_2B",
+   "norm": "RMS",
+   "width": 0,
+   "norm_anchor": 0.8585069109006775,
+   "base_ppl": 21.464226722717285,
+   "supp_ppl": 295.331045627594,
+   "fragility": 12.759221305420793,
+   "bos": true
+  }
+ ],
+ "failures": {},
+ "merged_rows": {
+  "gpt2medium": {
+   "tag": "gpt2medium",
+   "norm": "LN",
+   "width": 5,
+   "norm_anchor": 0.8222342332285024,
+   "base_ppl": 38.36098384857178,
+   "supp_ppl": 38.37098801136017,
+   "fragility": 0.00026079004719696677
+  },
+  "pythia14b": {
+   "tag": "pythia14b",
+   "norm": "LN",
+   "width": 4,
+   "norm_anchor": 0.8282328077360462,
+   "base_ppl": 25.80168503522873,
+   "supp_ppl": 259.5248656272888,
+   "fragility": 9.058446387239536
+  },
+  "Llama321B": {
+   "tag": "Llama321B",
+   "norm": "RMS",
+   "width": 1,
+   "norm_anchor": 0.8336657732047819,
+   "base_ppl": 20.46202713251114,
+   "supp_ppl": 12366.842529296875,
+   "fragility": 603.3801256449215
+  },
+  "Llama318B": {
+   "tag": "Llama318B",
+   "norm": "RMS",
+   "width": 1,
+   "norm_anchor": 0.8960421284366846,
+   "base_ppl": 13.44910553097725,
+   "supp_ppl": 1776175.7373046875,
+   "fragility": 132065.45848778804
+  },
+  "Qwen38B": {
+   "tag": "Qwen38B",
+   "norm": "RMS",
+   "width": 1,
+   "norm_anchor": 0.9676685151723551,
+   "base_ppl": 29.0150043964386,
+   "supp_ppl": 312.54176473617554,
+   "fragility": 9.771729015300028
+  },
+  "gptneo13B": {
+   "tag": "gptneo13B",
+   "norm": "LN",
+   "width": 3,
+   "norm_anchor": 0.8442151371600685,
+   "base_ppl": 27.664742290973663,
+   "supp_ppl": 15387.510650634766,
+   "fragility": 555.2137716227828
+  },
+  "gemma2_2B": {
+   "tag": "gemma2_2B",
+   "norm": "RMS",
+   "width": 0,
+   "norm_anchor": 0.8585069109006775,
+   "base_ppl": 21.464226722717285,
+   "supp_ppl": 295.331045627594,
+   "fragility": 12.759221305420793,
+   "bos": true
+  },
+  "falcon7B": {
+   "tag": "falcon7B",
+   "norm": "LN",
+   "width": 4,
+   "norm_anchor": 0.7585520590576134,
+   "base_ppl": 11.634912848472595,
+   "supp_ppl": 49.91499435901642,
+   "fragility": 3.290104705474364
+  },
+  "phi2": {
+   "tag": "phi2",
+   "norm": "LN",
+   "width": 4,
+   "norm_anchor": 0.6694528493332815,
+   "base_ppl": 21.921372771263123,
+   "supp_ppl": 22.234383702278137,
+   "fragility": 0.014278801527673614
+  },
+  "opt13B": {
+   "tag": "opt13B",
+   "norm": "LN",
+   "width": 2,
+   "norm_anchor": 0.7921028258317049,
+   "base_ppl": 27.60022270679474,
+   "supp_ppl": 27.725275099277496,
+   "fragility": 0.00453084722580777,
+   "bos": false
+  },
+  "bloom17B": {
+   "tag": "bloom17B",
+   "norm": "LN",
+   "width": 1,
+   "norm_anchor": 0.9489879413255693,
+   "base_ppl": 29.61338645219803,
+   "supp_ppl": 29.69907110929489,
+   "fragility": 0.002893443383625682,
+   "bos": false
+  },
+  "gptj6B": {
+   "tag": "gptj6B",
+   "norm": "LN",
+   "width": 2,
+   "norm_anchor": 0.8932664190164681,
+   "base_ppl": 18.835753321647644,
+   "supp_ppl": 86.9739511013031,
+   "fragility": 3.617492574684829,
+   "bos": false
+  },
+  "mistral7B": {
+   "tag": "mistral7B",
+   "norm": "RMS",
+   "width": 1,
+   "norm_anchor": 0.9144583902013554,
+   "base_ppl": 12.334181547164917,
+   "supp_ppl": 40747.58966064453,
+   "fragility": 3302.631416874239,
+   "bos": true
+  }
+ },
+ "correlations": {
+  "anchor_vs_logfrag_all": {
+   "models": [
+    "gpt2medium",
+    "pythia14b",
+    "Llama321B",
+    "Llama318B",
+    "Qwen38B",
+    "gptneo13B",
+    "gemma2_2B",
+    "falcon7B",
+    "phi2",
+    "opt13B",
+    "bloom17B",
+    "gptj6B",
+    "mistral7B"
+   ],
+   "n": 13,
+   "rho": 0.4230769230769231,
+   "p": 0.14974854155496808,
+   "ci95": [
+    -0.18440962030110786,
+    0.8328690807799443
+   ]
+  },
+  "census_vs_logfrag_all": {
+   "models": [
+    "gpt2medium",
+    "pythia14b",
+    "Llama321B",
+    "Llama318B",
+    "Qwen38B",
+    "gptneo13B",
+    "gemma2_2B",
+    "falcon7B",
+    "phi2",
+    "opt13B",
+    "bloom17B",
+    "gptj6B",
+    "mistral7B"
+   ],
+   "n": 13,
+   "rho": -0.8021978021978022,
+   "p": 0.0009687789139250083,
+   "ci95": [
+    -0.9433427762039661,
+    -0.4545198463508323
+   ]
+  },
+  "anchor_vs_logfrag_excl_gemma": {
+   "models": [
+    "gpt2medium",
+    "pythia14b",
+    "Llama321B",
+    "Llama318B",
+    "Qwen38B",
+    "gptneo13B",
+    "falcon7B",
+    "phi2",
+    "opt13B",
+    "bloom17B",
+    "gptj6B",
+    "mistral7B"
+   ],
+   "n": 12,
+   "rho": 0.43356643356643365,
+   "p": 0.15910576941219534,
+   "ci95": [
+    -0.21587445910430328,
+    0.85
+   ]
+  },
+  "census_vs_logfrag_excl_gemma": {
+   "models": [
+    "gpt2medium",
+    "pythia14b",
+    "Llama321B",
+    "Llama318B",
+    "Qwen38B",
+    "gptneo13B",
+    "falcon7B",
+    "phi2",
+    "opt13B",
+    "bloom17B",
+    "gptj6B",
+    "mistral7B"
+   ],
+   "n": 12,
+   "rho": -0.7972027972027973,
+   "p": 0.0019003677255282697,
+   "ci95": [
+    -0.9494675413739115,
+    -0.4583852970134564
+   ]
+  }
+ }
+}

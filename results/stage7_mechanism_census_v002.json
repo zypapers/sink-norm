@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "desc": "Mechanism census v002: adds the Mistral BOS re-measure (validated 4th RMS sink).",
+    "date": "2026-07-23",
+    "sources": [
+      "results/stage4_ignition_scan_v001.json",
+      "results/stage6_regen_*_v001.json",
+      "src/theory/gate_decomposition.py",
+      "src/theory/verify_prop1.py",
+      "results/mistral_bos_remeasure_v001.json"
+    ]
+  },
+  "census_maxR1_j_jplus1": {
+    "gpt2medium": 1.0139,
+    "pythia14b": 0.968,
+    "gptneo13B": 0.6957,
+    "opt13B": 1.2655,
+    "bloom17B": 1.221,
+    "falcon7B": 1.21,
+    "phi2": 1.8733,
+    "gptj6B": 0.3665,
+    "Llama321B": 0.0014,
+    "Llama318B": 0.0013,
+    "Qwen38B": 0.0012,
+    "mistral7B_withBOS": 0.0031
+  },
+  "census_reading": "Ablating a formed sink (>=50% formed, at jump j or j+1): 7/8 LN models rebuild within one block (0.70-1.87); GPT-J 0.37 the miss. All 4 validated RMS sinks (Llama-1B/8B, Qwen, Mistral-with-BOS) <=0.003. No overlap.",
+  "zero_input_write": {
+    "gpt2_L3to4_baseline": 1656.4,
+    "gpt2_L3to4_zero_input": 1281.9,
+    "gpt2_fraction": 0.77,
+    "llama": "exactly 0, provable: attention_bias=False, mlp_bias=False, RMSNorm(0)=0 (no beta)"
+  },
+  "gate_decomposition_gpt2_L4to5": {
+    "full_sink_present": 44.3,
+    "ablated_content_only": 1808.7,
+    "mass_moved_offdim": 575.7,
+    "mass_moved_signflip": 236.2,
+    "reading": "Restorer fires on ablation (1809), mostly silenced when the same mass sits on a non-outlier dim (576): the gate is ~70% the shared normalizer denominator + direct outlier-coordinate reading. A denominator gate exists identically under RMSNorm."
+  },
+  "llama_constructor_L1to2": {
+    "full": 424.7,
+    "content_only": 394.7,
+    "reading": "RMS constructor is content-triggered (fires without the outlier seed)."
+  },
+  "llama_postformation_L2to3": {
+    "full": 0.27,
+    "ablated": 0.57,
+    "reading": "Circuit absence: no write with or without the sink; passive residual transport."
+  },
+  "fragility_vs_restoration": {
+    "spearman": -0.79,
+    "p": 0.021,
+    "n": 8,
+    "note": "maxR1[j,j+1] vs log10(1+fragility), Gemma excluded (anomalous baseline). Susceptibility claim: tails overlap (Pythia/GPT-Neo rebuild yet damaged; Qwen flatline yet robust)."
+  },
+  "exclusions": {
+    "mistral7B": "peak sinkRMS 12.9 vs 320-5519 for other RMS models; tokenized without BOS; post-jump R1 hits at L9/14/18/20 at 34-69% baselines. Sink identification doubtful; flatline claim rests on n=3; re-measured with BOS in mistral_bos_remeasure_v001.json.",
+    "gemma2_2B": "'11-layer regen zone' L5-15 is measurement noise: baselines there <=0.9% of max (sink forms at L20-26). Width=1 at formation stands; late-layer 'regeneration' is not meaningful."
+  },
+  "abrupt_jump": "Legacy census (Gemma-2 run without BOS): sink magnitude reaches >=50% of max within a single block in every model, both families; Spearman(width, ramp length)=0.15. Superseded for Gemma-2, which builds its sink gradually when run with BOS (paper, Section 3).",
+  "mistral_bos_remeasure": {
+    "peak_no_bos": 12.9,
+    "peak_with_bos": 134.0,
+    "width": 1,
+    "cls": "NARROW",
+    "R1_seed": 1.01,
+    "postjump_R1_max": 0.007,
+    "reading": "With BOS the sink is real (10x larger), width-1 stands, and the profile shows the exact RMS signature the mechanism predicts (single content-triggered constructor at the seed, flat in the two blocks immediately after formation; later blocks rebuild, as the paper's Limitations describe). Flat-after-formation claim now n=4."
+  }
+}

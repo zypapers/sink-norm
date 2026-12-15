@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "desc": "Legacy sink<->massive-activation bridge, run with tokenizer-default special-token handling (the paper's aligned BOS policy is in camera_sink_bridge_*_v001.json). Per model, over 24 prose prompts: does the largest-massive-activation token coincide with the most-attention-received token, and are both the first token? OLMo-2 characterizes 'no measurable sink'.",
+    "source": "src/interventions/sink_bridge.py"
+  },
+  "per_model": {
+    "gpt2medium": {
+      "tag": "gpt2medium",
+      "n_prompts": 24,
+      "mass_tok0_frac": 1.0,
+      "attn_tok0_frac": 1.0,
+      "mass_eq_attn_frac": 1.0,
+      "mass_ratio_med": 36.20666549075507,
+      "attn_ratio_med": 149.0000840884693
+    },
+    "pythia14b": {
+      "tag": "pythia14b",
+      "n_prompts": 24,
+      "mass_tok0_frac": 1.0,
+      "attn_tok0_frac": 1.0,
+      "mass_eq_attn_frac": 1.0,
+      "mass_ratio_med": 15.248186691690591,
+      "attn_ratio_med": 139.45708897416745
+    },
+    "Llama321B": {
+      "tag": "Llama321B",
+      "n_prompts": 24,
+      "mass_tok0_frac": 1.0,
+      "attn_tok0_frac": 1.0,
+      "mass_eq_attn_frac": 1.0,
+      "mass_ratio_med": 42.53815260221671,
+      "attn_ratio_med": 107.76971135551045
+    },
+    "Llama318B": {
+      "tag": "Llama318B",
+      "n_prompts": 24,
+      "mass_tok0_frac": 1.0,
+      "attn_tok0_frac": 1.0,
+      "mass_eq_attn_frac": 1.0,
+      "mass_ratio_med": 169.1662784327862,
+      "attn_ratio_med": 150.40602799509952
+    },
+    "Qwen38B": {
+      "tag": "Qwen38B",
+      "n_prompts": 24,
+      "mass_tok0_frac": 0.9166666666666666,
+      "attn_tok0_frac": 1.0,
+      "mass_eq_attn_frac": 0.9166666666666666,
+      "mass_ratio_med": 277.63726026646714,
+      "attn_ratio_med": 89.00662349971734
+    },
+    "olmo2_7B": {
+      "tag": "olmo2_7B",
+      "n_prompts": 24,
+      "mass_tok0_frac": 0.0,
+      "attn_tok0_frac": 0.4583333333333333,
+      "mass_eq_attn_frac": 0.0,
+      "mass_ratio_med": 3.4633995918759983,
+      "attn_ratio_med": 78.86921632249305
+    }
+  },
+  "findings": {
+    "bridge_holds_core": "On all 5 core models the massive-activation token == the attention-sink token on >=92% of prompts, and both are the first token. Massive activation 15-278x median; sink receives 89-150x mean attention. This run measures correspondence between massive-activation and attention-sink positions.",
+    "olmo2": "OLMo-2 has NO massive activation (largest activation only 3x median vs 15-278x for the others) and no consistent first-token sink (attn@0=0.46, coincidence=0). 'No measurable sink' = no massive activation; residual attention concentration (79x) is weak and not anchored to a massive-activation token.",
+    "implication": "Coincidence does not establish that rebuilding the massive activation restores attention.",
+    "not_measured": "This run did not measure attention changes after ablation. The paper measures activation restoration and attention recovery separately (rebuttal_partial_ablation_*_v001.json)."
+  }
+}

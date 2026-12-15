@@ -1,0 +1,75 @@
+{
+  "config": {
+    "n_resamples": 200,
+    "n": 80,
+    "d": 128,
+    "K": 4
+  },
+  "results": {
+    "a_cluster_contraction": {
+      "monotone_frac": 1.0,
+      "endpoint_K_eq_Kplant_frac": 1.0,
+      "strict_monotone_resolving_tau_frac": 1.0,
+      "strict_monotone_all_tau_frac": 0.97,
+      "note": "residual non-monotonicity (~3%) is confined to tau>=70deg, where the ruler ~ the inter-cluster angular scale and the random s=0 baseline is degenerate \u2014 NOT a recovery failure; endpoint recovery holds 100% at every tau and monotonicity is exact across the whole resolving range tau<=60deg",
+      "criterion": "monotone(K*)>=0.90 AND endpoint>=0.90 AND strict_monotone_all_tau>=0.90 AND strict_resolving(tau<=60)>=0.90",
+      "passed": true
+    },
+    "c_energy_clustering": {
+      "monotone_frac": 1.0,
+      "mean_spearman": 1.0,
+      "endpoint_to_bound_frac": 1.0,
+      "criterion": "monotone_frac>=0.90 AND mean_spearman>=0.99",
+      "passed": true
+    },
+    "d_pr_inflation": {
+      "monotone_frac": 1.0,
+      "mean_spearman_signed": 1.0,
+      "criterion": "monotone_frac>=0.90",
+      "passed": true
+    },
+    "d_pr_deflation": {
+      "monotone_frac": 1.0,
+      "mean_spearman_signed": 1.0,
+      "criterion": "monotone_frac>=0.90",
+      "passed": true
+    },
+    "e_nn_clustering": {
+      "monotone_frac": 1.0,
+      "mean_abs_spearman": 1.0,
+      "criterion": "monotone_frac>=0.90 AND mean|spearman|>=0.9",
+      "passed": true
+    },
+    "e_nn_declustering": {
+      "monotone_frac": 1.0,
+      "mean_abs_spearman": 1.0,
+      "criterion": "monotone_frac>=0.90 AND mean|spearman|>=0.9",
+      "passed": true
+    },
+    "b_dir_alignment_smoothing": {
+      "monotone_frac": 1.0,
+      "criterion": "monotone_frac>=0.90",
+      "passed": true
+    },
+    "b_dir_dispersion_desmoothing": {
+      "monotone_frac": 1.0,
+      "criterion": "monotone_frac>=0.90",
+      "passed": true
+    },
+    "sink_coupling_discriminator": {
+      "raw_K_monotone_frac": 1.0,
+      "raw_PR_monotone_frac": 1.0,
+      "raw_NNC_monotone_frac": 1.0,
+      "projected_K_invariant_frac": 1.0,
+      "projected_PR_invariant_frac": 1.0,
+      "criterion": "raw monotone>=0.90 AND projected invariant>=0.90",
+      "passed": true
+    },
+    "negative_control_shuffled": {
+      "monotone_frac": 0.005,
+      "criterion": "must be LOW (<0.5) \u2014 proves the harness detects non-monotonicity",
+      "passed": true
+    }
+  },
+  "overall_pass": true
+}

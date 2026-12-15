@@ -1,0 +1,89 @@
+{
+ "description": "jump layer j = first layer-input with m(L)>=0.5*max(m); prejump_frac = m(j-1)/max",
+ "models": {
+  "Llama318B": {
+   "jump_layer": 2,
+   "max": 319.6765276590983,
+   "prejump_frac": 0.0007,
+   "one_block": true
+  },
+  "Llama321B": {
+   "jump_layer": 2,
+   "max": 401.0382080078125,
+   "prejump_frac": 0.001,
+   "one_block": true
+  },
+  "Qwen38B": {
+   "jump_layer": 7,
+   "max": 5519.447937011719,
+   "prejump_frac": 0.0035,
+   "one_block": true
+  },
+  "bloom17B": {
+   "jump_layer": 5,
+   "max": 789.1135457356771,
+   "prejump_frac": 0.0252,
+   "one_block": true
+  },
+  "falcon7B": {
+   "jump_layer": 4,
+   "max": 1555.5348103841145,
+   "prejump_frac": 0.0123,
+   "one_block": true
+  },
+  "gemma2_2B": {
+   "jump_layer": 26,
+   "max": 385.51063283284503,
+   "prejump_frac": 0.4361,
+   "one_block": true
+  },
+  "gpt2medium": {
+   "jump_layer": 4,
+   "max": 1945.6851196289062,
+   "prejump_frac": 0.0423,
+   "one_block": true
+  },
+  "gptj6B": {
+   "jump_layer": 3,
+   "max": 2130.518788655599,
+   "prejump_frac": 0.0107,
+   "one_block": true
+  },
+  "gptneo13B": {
+   "jump_layer": 8,
+   "max": 2880.68896484375,
+   "prejump_frac": 0.2854,
+   "one_block": true
+  },
+  "mistral7B": {
+   "jump_layer": 2,
+   "max": 134.00894165039062,
+   "prejump_frac": 0.0012,
+   "one_block": true
+  },
+  "opt13B": {
+   "jump_layer": 2,
+   "max": 94.10678799947102,
+   "prejump_frac": 0.3704,
+   "one_block": true
+  },
+  "phi2": {
+   "jump_layer": 3,
+   "max": 380.2407633463542,
+   "prejump_frac": 0.2993,
+   "one_block": true
+  },
+  "pythia14b": {
+   "jump_layer": 4,
+   "max": 646.6964696248373,
+   "prejump_frac": 0.0417,
+   "one_block": true
+  }
+ },
+ "summary": {
+  "n_models": 13,
+  "all_one_block": true,
+  "prejump_frac_min": 0.0007,
+  "prejump_frac_max": 0.4361
+ }
+}

@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "desc": "R1-probe validation (same bars as the geometry observables). Instrument behind the LayerNorm-RMSNorm comparison.",
+    "source": "results/validate_R1_v001.json (+ validate_R1_pythia_v001.json)"
+  },
+  "verdict": "R1 PASSES validation on all 5 core models (test-retest rho>=0.99; width dtype-robust; domain-stable).",
+  "test_retest": {
+    "gpt2medium": 0.999,
+    "Llama321B": 0.999,
+    "Llama318B": 0.999,
+    "Qwen38B": 0.999,
+    "pythia14b": 0.998
+  },
+  "test_retest_bar": 0.9,
+  "width_stability": {
+    "gpt2medium": [
+      5.0,
+      5.0
+    ],
+    "Llama321B": [
+      1.0,
+      1.0
+    ],
+    "Llama318B": [
+      1.0,
+      1.0
+    ],
+    "Qwen38B": [
+      1.0,
+      1.0
+    ],
+    "pythia14b": [
+      4.0,
+      4.0
+    ]
+  },
+  "domain_widths": {
+    "gpt2medium": {
+      "prose": 5,
+      "code": 5,
+      "technical": 5
+    },
+    "Llama321B": {
+      "prose": 1,
+      "code": 1,
+      "technical": 1
+    },
+    "Llama318B": {
+      "prose": 1,
+      "code": 1,
+      "technical": 1
+    },
+    "Qwen38B": {
+      "prose": 1,
+      "code": 2,
+      "technical": 1
+    },
+    "pythia14b": {
+      "prose": 4,
+      "code": 4,
+      "technical": 4
+    }
+  },
+  "bf16_vs_fp32": {
+    "gpt2medium": {
+      "max_abs_dR1": 0.941,
+      "width_bf16": 5,
+      "width_fp32": 5
+    },
+    "Llama321B": {
+      "max_abs_dR1": 0.259,
+      "width_bf16": 1,
+      "width_fp32": 1
+    },
+    "Llama318B": {
+      "max_abs_dR1": 87.913,
+      "width_bf16": 1,
+      "width_fp32": 1
+    },
+    "Qwen38B": {
+      "max_abs_dR1": 0.029,
+      "width_bf16": 1,
+      "width_fp32": 1
+    },
+    "pythia14b": {
+      "max_abs_dR1": 7.508,
+      "width_bf16": 4,
+      "width_fp32": 4
+    }
+  },
+  "findings": {
+    "test_retest": "rho>=0.998 across all five models (bar 0.90); widths identical across 8 bootstrap resamples. R1 is highly reproducible.",
+    "domain": "WIDE/NARROW class stable across prose/code/technical (Qwen 1<->2 within NARROW).",
+    "dtype": "WIDTH classification identical bf16 vs fp32 for every model -> the metric the paper uses is dtype-robust. But per-layer R1 VALUES are bf16-noisy at low-sink layers (e.g. Llama-8B max|dR1|=88 at near-zero-denominator layers far from formation); the width reads R1 only at the well-conditioned formation zone. Report per-layer R1 in fp32 if shown.",
+    "gap_closed": "R1, the restoration probe, passes the same validation bars as the 5 geometry observables."
+  }
+}

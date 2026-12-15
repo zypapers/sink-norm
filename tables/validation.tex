@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+Instrument & Injection & Test--retest & bf16/fp32 \\
+           & monotone  & Spearman     & noise/effect \\
+\midrule
+Cluster count $K$ & $1.00$ & $0.998$ & $0.0034$ \\
+Interaction energy $\tilde E_\beta$ & $1.00$ & $0.999$ & $0.0015$ \\
+Participation ratio & $1.00$ & $0.997$ & $0.0013$ \\
+NN coherence & $1.00$ & $1.000$ & $0.0007$ \\
+Directional energy & $1.00$ & --- & --- \\
+\midrule
+Restoration $R_1$ & --- & $0.999$ & width identical \\
+\bottomrule
+\end{tabular}
+\caption{Instrument validation. All five geometry observables recover their corresponding injected effects monotonically (fraction $1.00$, against $0.005$ for a shuffled negative control). Participation-ratio injections use the uncentered form, while real-model checks use the centered form. NN (nearest-neighbor) coherence averages each token's maximum cosine to earlier content tokens, requiring at least eight candidates (four for injections). Four observables also pass test--retest and bf16-versus-fp32 checks on GPT-2. For $R_1$ (\S\ref{sec:setup}), test--retest is the mean Spearman over five models, and widths are identical in bf16 and fp32.}
+\label{tab:validation}
+\end{table}

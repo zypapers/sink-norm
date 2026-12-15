@@ -1,0 +1,102 @@
+[
+  {
+    "tag": "gpt2medium",
+    "norm": "LN",
+    "width": 5,
+    "norm_anchor": 0.8222342332285024,
+    "PR_dir": 26.429140638963815,
+    "effrank_d": 0.025190117593863574,
+    "read_L": 18,
+    "fragility": 0.00026079004719696677
+  },
+  {
+    "tag": "pythia14b",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.8282328077360462,
+    "PR_dir": 27.86932226701952,
+    "effrank_d": 0.011553007710286832,
+    "read_L": 18,
+    "fragility": 9.058446387239536
+  },
+  {
+    "tag": "Llama321B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.8336657732047819,
+    "PR_dir": 26.667650051442806,
+    "effrank_d": 0.012669263819591253,
+    "read_L": 12,
+    "fragility": 603.3801256449215
+  },
+  {
+    "tag": "Llama318B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.8960421284366846,
+    "PR_dir": 26.027448037539095,
+    "effrank_d": 0.005874110264182047,
+    "read_L": 24,
+    "fragility": 132065.45848778804
+  },
+  {
+    "tag": "Qwen38B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.9676685151723551,
+    "PR_dir": 27.612461463431934,
+    "effrank_d": 0.0064692890772386855,
+    "read_L": 27,
+    "fragility": 9.771729015300028
+  },
+  {
+    "tag": "gptneo13B",
+    "norm": "LN",
+    "width": 3,
+    "norm_anchor": 0.8442151371600685,
+    "PR_dir": 28.624557478047137,
+    "effrank_d": 0.008568652747660228,
+    "read_L": 18,
+    "fragility": 555.2137716227828
+  },
+  {
+    "tag": "gemma2_2B",
+    "norm": "RMS",
+    "width": 1,
+    "norm_anchor": 0.15824813082772257,
+    "PR_dir": 12.55252525012563,
+    "effrank_d": 0.0038222088133856615,
+    "read_L": 26,
+    "fragility": 0.006735146733942498
+  },
+  {
+    "tag": "falcon7B",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.7585520590576134,
+    "PR_dir": 24.480147965536005,
+    "effrank_d": 0.005339252523748714,
+    "read_L": 24,
+    "fragility": 3.290104705474364
+  },
+  {
+    "tag": "phi2",
+    "norm": "LN",
+    "width": 4,
+    "norm_anchor": 0.6694528493332815,
+    "PR_dir": 26.315572645526228,
+    "effrank_d": 0.0061224509366788905,
+    "read_L": 24,
+    "fragility": 0.014278801527673614
+  },
+  {
+    "tag": "olmo2_7B",
+    "norm": "RMS",
+    "width": 0,
+    "norm_anchor": 0.022517366298723397,
+    "PR_dir": 29.543752240659963,
+    "effrank_d": 0.007139405018675622,
+    "read_L": 24,
+    "fragility": null
+  }
+]
